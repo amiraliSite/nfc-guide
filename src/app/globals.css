@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./fonts/Vazirmatn-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./fonts/Vazirmatn-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #050a18;
+  --bg-2: #081226;
+  --card: rgba(13, 26, 50, 0.55);
+  --card-solid: #0c1a33;
+  --line: rgba(94, 150, 255, 0.14);
+  --text: #e8eefb;
+  --muted: #8fa4c7;
+  --cyan: #22d3ee;
+  --violet: #8b5cf6;
+  --grad: linear-gradient(120deg, #22d3ee 0%, #818cf8 55%, #8b5cf6 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Vazirmatn", "Tahoma", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(34, 211, 238, 0.09), transparent 60%),
+    radial-gradient(800px 480px at 8% 12%, rgba(139, 92, 246, 0.1), transparent 55%),
+    radial-gradient(700px 500px at 50% 110%, rgba(34, 100, 238, 0.07), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #060d1d;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1d3a63, #16294a);
+  border-radius: 8px;
+  border: 2px solid #060d1d;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22d3ee66;
+}
+
+.glass {
+  background: var(--card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-grad {
+  background: var(--grad);
+  color: #04101f;
+  font-weight: 700;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  box-shadow: 0 8px 28px -10px rgba(34, 211, 238, 0.45);
+}
+.btn-grad:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 34px -10px rgba(139, 92, 246, 0.55);
+}
+.btn-grad:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: rgba(20, 35, 66, 0.5);
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.btn-ghost:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  background: rgba(24, 42, 80, 0.6);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+.shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.ring-pulse {
+  animation: ringPulse 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to { background-position: 46px 46px; }
+}
+
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(94, 150, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 150, 255, 0.07) 1px, transparent 1px);
+  background-size: 46px 46px;
+  animation: gridMove 14s linear infinite;
+}
+
+.img-glow {
+  position: relative;
+}
+.img-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(120, 170, 255, 0.18);
+  pointer-events: none;
+}
+
+.lead-line {
+  border-right: 3px solid;
+  border-image: var(--grad) 1;
+}
+
+table.nfc-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  font-size: 0.86rem;
+}
+table.nfc-table thead th {
+  background: linear-gradient(180deg, rgba(30, 52, 96, 0.9), rgba(18, 32, 62, 0.9));
+  color: #cfe3ff;
+  font-weight: 700;
+  padding: 10px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+table.nfc-table tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(94, 150, 255, 0.08);
+  color: var(--text);
+}
+table.nfc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+table.nfc-table tbody tr:nth-child(even) {
+  background: rgba(16, 30, 58, 0.35);
+}
+table.nfc-table tbody tr:hover {
+  background: rgba(34, 211, 238, 0.06);
+}
+
+input.field {
+  background: rgba(8, 18, 38, 0.75);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--text);
+  width: 100%;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+input.field:focus {
+  border-color: rgba(34, 211, 238, 0.6);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+input.field::placeholder {
+  color: #5c729a;
+}
+
+.nav-item {
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.nav-item:hover {
+  background: rgba(30, 50, 92, 0.5);
+  transform: translateX(-3px);
+}
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.14), rgba(139, 92, 246, 0.14));
+  border-color: rgba(34, 211, 238, 0.45);
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
