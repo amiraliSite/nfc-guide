@@ -22,7 +22,7 @@ function Logo({ size = 34 }: { size?: number }) {
   );
 }
 
-export default function Shell({ onLogout }: { onLogout: () => void }) {
+export default function Shell() {
   const [view, setView] = useState<number>(-1); // -1 = hero, 0..19 = sections
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [visited, setVisited] = useState<Set<number>>(new Set());
@@ -125,7 +125,7 @@ export default function Shell({ onLogout }: { onLogout: () => void }) {
             پاورپوینت
           </a>
 
-          <div className="hidden items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[rgba(16,30,58,0.4)] px-3 py-2 md:flex">
+          <div className="flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[rgba(16,30,58,0.4)] px-3 py-2">
             <div className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 text-[10px] font-extrabold text-[#04101f]">
               ام
             </div>
@@ -135,16 +135,6 @@ export default function Shell({ onLogout }: { onLogout: () => void }) {
             </div>
           </div>
 
-          <button
-            onClick={onLogout}
-            className="btn-ghost grid h-10 w-10 shrink-0 place-items-center rounded-xl"
-            aria-label="خروج"
-            title="خروج از حساب"
-          >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-              <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M3 12h11M10 8l4 4-4 4M3 8V4h0M3 16v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
         </div>
         {/* progress */}
         <div className="h-[3px] w-full bg-[rgba(10,20,40,0.6)]">
