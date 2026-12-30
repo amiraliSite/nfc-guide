@@ -1,6 +1,6 @@
 "use client";
 
-import { sections, AUTHOR, PDF_FILE, PPTX_FILE } from "@/data/content";
+import { sections, AUTHOR, AUTHOR_EN, PDF_FILE, PPTX_FILE } from "@/data/content";
 import { asset } from "@/lib/base";
 
 export default function Hero({
@@ -33,6 +33,15 @@ export default function Hero({
               <br />
               <span className="grad-text">فناوری NFC</span>
             </h1>
+
+            {/* NFC abbreviation */}
+            <div className="mt-4 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl border border-violet-400/30 bg-violet-400/10 px-4 py-2">
+              <span className="text-[11px] font-extrabold text-violet-300">مخفف NFC:</span>
+              <span dir="ltr" className="text-sm font-extrabold tracking-wide text-[#e6ecf9]">
+                Near Field Communication
+              </span>
+              <span className="text-xs font-bold text-[var(--muted)]">— ارتباط میدان نزدیک</span>
+            </div>
 
             <p className="mt-5 max-w-xl text-[15px] leading-9 text-[#b9c9e8]">
               بیست فصل جامع و تصویری دربارهٔ ارتباط میدان نزدیک؛ از فیزیک القای
@@ -78,9 +87,11 @@ export default function Hero({
                 ام
               </div>
               <div>
-                <div className="text-sm font-extrabold">{AUTHOR}</div>
-                <div className="text-[11px] font-bold text-[var(--muted)]">
-                  نگارش و طراحی — ۱۴۰۵
+                <div className="text-sm font-extrabold">
+                  سازنده: <span className="grad-text">{AUTHOR}</span>
+                </div>
+                <div dir="ltr" className="text-right text-[11px] font-bold text-[var(--muted)]">
+                  {AUTHOR_EN} — Developer
                 </div>
               </div>
             </div>
@@ -134,12 +145,12 @@ export default function Hero({
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-cyan-500/15 to-violet-500/15 text-base font-extrabold text-cyan-300 ring-1 ring-cyan-400/20">
               {s.num}
             </span>
-            <span className="flex-1">
+            <span className="min-w-0 flex-1">
               <span className="block text-[13.5px] font-extrabold leading-6 text-[var(--text)]">
                 {s.title}
               </span>
-              <span className="mt-0.5 block text-[11px] font-bold text-[var(--muted)]">
-                فصل {s.num} از ۲۰
+              <span className="mt-1 block text-[11px] font-medium leading-5 text-[var(--muted)]">
+                {s.lead}
               </span>
             </span>
             <svg

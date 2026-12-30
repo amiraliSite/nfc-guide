@@ -112,7 +112,7 @@ export default function Login({ onSuccess }: { onSuccess: () => void }) {
         <p className="mt-3 text-center text-sm leading-7 text-[var(--muted)]">
           ناحیهٔ اختصاصی ارائهٔ پروژه
           <br />
-          <span className="font-bold text-[var(--text)]">{AUTHOR}</span>
+          <span className="font-bold text-[var(--text)]">سازنده: {AUTHOR}</span>
         </p>
 
         <form onSubmit={submit} className="mt-8 space-y-4" dir="rtl">

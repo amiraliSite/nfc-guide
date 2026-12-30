@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { sections, AUTHOR, PDF_FILE, PPTX_FILE } from "@/data/content";
+import { sections, AUTHOR, AUTHOR_EN, PDF_FILE, PPTX_FILE } from "@/data/content";
 import { asset, PROGRESS_KEY } from "@/lib/base";
 import Hero from "./Hero";
 import SectionView from "./SectionView";
@@ -129,7 +129,10 @@ export default function Shell({ onLogout }: { onLogout: () => void }) {
             <div className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 text-[10px] font-extrabold text-[#04101f]">
               ام
             </div>
-            <span className="text-xs font-extrabold">{AUTHOR}</span>
+            <div className="leading-tight">
+              <span className="block text-[9px] font-bold text-[var(--muted)]">سازنده</span>
+              <span className="text-xs font-extrabold">{AUTHOR}</span>
+            </div>
           </div>
 
           <button
@@ -250,7 +253,8 @@ export default function Shell({ onLogout }: { onLogout: () => void }) {
           {/* Footer */}
           <footer className="mt-14 border-t border-[var(--line)] pt-6 pb-4 text-center">
             <p className="text-xs font-bold text-[var(--muted)]">
-              دانشنامهٔ فناوری NFC — نگارش و طراحی {AUTHOR}
+              دانشنامهٔ فناوری NFC — سازنده: <span className="text-[var(--text)]">{AUTHOR}</span>
+              <span dir="ltr" className="mx-1.5">({AUTHOR_EN})</span>
             </p>
             <p className="mt-1.5 text-[11px] text-[#5c729a]">
               نسخهٔ ۱۴۰۵ · ارائهٔ پروژهٔ درسی · ساخته‌شده با Next.js
